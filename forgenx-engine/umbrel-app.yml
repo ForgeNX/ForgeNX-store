@@ -2,8 +2,8 @@ manifestVersion: 1
 id: forgenx-engine
 category: bitcoin
 name: ForgeNX Engine
-version: "1.0.582"
-releaseDate: "2026-12-03"
+version: "1.0.583"
+releaseDate: "2026-12-04"
 tagline: Multi-coin Stratum mining engine
 
 description: >-
