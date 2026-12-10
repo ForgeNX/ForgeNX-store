@@ -49,7 +49,7 @@ services:
       - forgenx_network
 
   node:
-    image: ghcr.io/forgenx/forgexec:0.1.11@sha256:1cbcd82858e48c666a853b92f9e15016db21ed65b6dcfcc6ed148aea3b2a6d27
+    image: ghcr.io/forgenx/forgexec:0.1.12@sha256:e9fb09091fa8864158a10adc194392d87858a1e58cc9cdaaf547f8ea7a1d403d
     container_name: forgexec-node
     stop_grace_period: 15m30s
     restart: unless-stopped
