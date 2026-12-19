@@ -41,7 +41,7 @@ services:
       - /var/lib/forgenx/shared/forgenx/coins:/host-coins
 
   ui:
-    image: ghcr.io/forgenx/forgeppc-ui:0.1.14@sha256:6b7555959b84a519039fb89d1b23067e930c4a2beb4276ec626163ab985a463b
+    image: ghcr.io/forgenx/forgeppc-ui:0.1.15@sha256:8e2258247597335b942c07acd0b402fe0ac0512cc871c0a7694f7ef4a6b80e10
     container_name: forgeppc-ui
     restart: unless-stopped
     networks:
