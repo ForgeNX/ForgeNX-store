@@ -4,15 +4,62 @@ category: bitcoin
 name: ForgeNX Engine
 version: "1.0.595"
 releaseDate: "2026-12-19"
-tagline: Multi-coin Stratum mining engine
+tagline: Your solo pools, miners and Nexus Mesh in one place
 
 description: >-
-  ForgeNX Engine provides a lightweight Stratum mining server
-  capable of running multi-coin solo mining pools.
+  The ForgeNX Engine is the heart of ForgeNX: it runs a solo mining pool
+  for every ForgeNX coin app you install, and gives you one place to watch
+  and manage all of your miners. Install it first; every coin app connects
+  to it.
 
+  Pools:
+    - A solo pool for each coin app, over Stratum V1 and encrypted
+      Stratum V2 (each with its own authority key)
+    - Blocks your miners find pay straight to your own payout address,
+      set in each coin app
+    - Merged mining (Merged tab): Fractal Bitcoin and Namecoin found from
+      the same work as a primary coin (BTC, BCH, BCH2, BC2, DGB, PPC or XEC),
+      at no cost to it
+
+  Nexus Mesh:
+    - One address for all your miners, Stratum V1 or V2: each miner on it
+      is bonded to all of your nodes
+    - Fails over by your node order when a node goes down, and comes back
+      by itself
+    - Fleet Balance: split your hashrate across coins by percentages you
+      choose, such as 70% to one coin and 30% to another
+    - Auto Balance: moves your fleet to whichever of your chosen coins pays
+      most per hash right now, by rules you set
+    - Mesh and Fleet Balance activity: every move, and why it was made
+
+  Miners:
+    - Every miner on your network: hashrate (from the miner itself),
+      difficulty, shares, rejections, uptime and which node it is on
+    - Best shares per miner and per coin, a leaderboard, and how close each
+      has come to a block
+    - Temperatures against each miner's own normal, with alerts when one
+      runs hot, and fan, light and work-mode controls for supported miners
+      (Bitaxe, NerdQAxe, Avalon Nano 3S and others)
+
+  Know what to mine:
+    - What to Mine: what your hashrate could earn on each coin today, and
+      your chance of a block in a day, week, month or year
+    - Strategic Mining: how your hashrate would have done over the last
+      week, month, 3 months or year on each coin, from each coin's real
+      difficulty through that time
+    - Block History: every block found, by whom, its reward, effort and
+      confirmations
+    - Payment History: what your blocks earned, then and now, and the
+      rewards in your payout addresses
+
+  Also:
+    - Hashrate over time for every node and the whole fleet
+    - Encrypted backup and restore of its settings and keys
+    - Works with the ForgeNX phone app
 
   A 1% development fee from each block found goes to ForgeNX (merge-mined
-  blocks carry none).
+  blocks carry none). You can add a donation of your own in each coin app.
+  Solo mining is luck: nothing promises a block.
 
 
   Built using GoStratumEngine, developed by MMFP Solutions LLC:
@@ -31,7 +78,18 @@ dependencies: []
 port: 8080
 
 icon: icon.png
-gallery: []
+gallery:
+  - gallery/1.jpg
+  - gallery/2.jpg
+  - gallery/3.jpg
+  - gallery/4.jpg
+  - gallery/5.jpg
+  - gallery/6.jpg
+  - gallery/7.jpg
+  - gallery/8.jpg
+  - gallery/9.jpg
+  - gallery/10.jpg
+  - gallery/11.jpg
 
 path: ""
 defaultUsername: ""
