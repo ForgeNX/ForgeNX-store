@@ -41,7 +41,7 @@ services:
       - /var/lib/forgenx/shared/forgenx/coins:/host-coins
 
   ui:
-    image: ghcr.io/forgenx/forgenmc-ui:0.1.18@sha256:cf1c00c38f2de26e56261ed75ab4dea35fcc1bee6c5bba5fa0df371432c96cca
+    image: ghcr.io/forgenx/forgenmc-ui:0.1.19@sha256:4ec5f9e02df3c583341cd89f03420a2cdd1f0d59b1c05ec1d8d94cbc613b7958
     container_name: forgenmc-ui
     restart: unless-stopped
     networks:
