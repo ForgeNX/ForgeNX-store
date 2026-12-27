@@ -87,8 +87,13 @@ services:
       - MESH_PORT=3350
 
     networks:
-      - umbrel_main_network
-      - forgenx_network
+      umbrel_main_network:
+      forgenx_network:
+        # The coin apps' pages reach the engine by this name. It's the
+        # container's own name on ForgeNX, but Umbrel OS names the container
+        # forgenx-engine_engine_1, so the name is also given as an alias.
+        aliases:
+          - forgenx-engine-engine-1
 
 networks:
   umbrel_main_network:
