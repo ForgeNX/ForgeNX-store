@@ -1,0 +1,10 @@
+#!/bin/sh
+# Umbrel OS runs this just before it removes the app (ForgeNX doesn't run
+# hooks). The app's folder where the ForgeNX Engine keeps it (its settings, and
+# the copy of its manifest that tells the Engine it's installed) goes too, as
+# it does on ForgeNX.
+app_dir="$(cd "$(dirname "$0")/.." && pwd)"
+app="$(basename "$app_dir")"
+case "$app" in forge?*) ;; *) exit 0 ;; esac
+rm -rf "$(dirname "$app_dir")/forgenx-engine/data/forgenx-apps/$app"
+exit 0

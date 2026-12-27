@@ -1,7 +1,28 @@
 #!/bin/sh
-# Umbrel OS runs this on the machine just before it starts the app. The app's
-# containers join the shared network forgenx_network, which Docker Compose
-# needs to exist before it starts anything, so it's made here if it isn't
-# there yet. (ForgeNX makes the network itself and doesn't run hooks.)
+# Umbrel OS runs this on the machine just before it starts the app (ForgeNX
+# doesn't run hooks: it does all this itself).
+
+# The app's containers join the shared network forgenx_network, which Docker
+# Compose needs to exist before it starts anything, so it's made here if it
+# isn't there yet.
 docker network inspect forgenx_network >/dev/null 2>&1 || docker network create forgenx_network >/dev/null
+
+# The Engine keeps each coin app's settings where ForgeNX keeps its apps,
+# /opt/forgenx/apps/<app> (the .env its Settings save, and a copy of the app's
+# manifest and compose file, which tell the Engine it's installed and which
+# version). Umbrel OS keeps only its data drive through an OS update, so on
+# Umbrel /opt/forgenx/apps is made a link to a folder in this app's own data
+# folder: kept through updates and reboots, and in Umbrel's backups. Anything
+# already in a plain /opt/forgenx/apps is moved across first. (The Engine isn't
+# running while this runs.) Each coin app's own hook makes its folder there.
+apps="$(cd "$(dirname "$0")/.." && pwd)/data/forgenx-apps"
+mkdir -p "$apps"
+if [ -d /opt/forgenx/apps ] && [ ! -L /opt/forgenx/apps ]; then
+  cp -an /opt/forgenx/apps/. "$apps/" 2>/dev/null || true
+  rm -rf /opt/forgenx/apps
+fi
+if [ "$(readlink /opt/forgenx/apps 2>/dev/null)" != "$apps" ]; then
+  mkdir -p /opt/forgenx
+  ln -sfn "$apps" /opt/forgenx/apps
+fi
 exit 0

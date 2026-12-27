@@ -1,7 +1,32 @@
 #!/bin/sh
-# Umbrel OS runs this on the machine just before it starts the app. The app's
-# containers join the shared network forgenx_network, which Docker Compose
-# needs to exist before it starts anything, so it's made here if it isn't
-# there yet. (ForgeNX makes the network itself and doesn't run hooks.)
+# Umbrel OS runs this on the machine just before it starts the app (ForgeNX
+# doesn't run hooks: it does all this itself).
+
+# The app's containers join the shared network forgenx_network, which Docker
+# Compose needs to exist before it starts anything, so it's made here if it
+# isn't there yet.
 docker network inspect forgenx_network >/dev/null 2>&1 || docker network create forgenx_network >/dev/null
+
+# The app's folder where the ForgeNX Engine keeps it: in the Engine's data
+# folder, which the Engine sees as /opt/forgenx/apps (its own hook links it).
+# It holds the app's settings (.env: saved from the app's Settings, and handed
+# to the app by its exports.sh when Umbrel starts it) and a copy of the app's
+# manifest and compose file, which tell the Engine the app is installed and
+# which version it is. A new folder starts with the app's own defaults from
+# its compose file, as ForgeNX writes them when it installs the app.
+app_dir="$(cd "$(dirname "$0")/.." && pwd)"
+app="$(basename "$app_dir")"
+engine="$(dirname "$app_dir")/forgenx-engine"
+case "$app" in forge?*) ;; *) exit 0 ;; esac
+[ -d "$engine" ] || exit 0
+dir="$engine/data/forgenx-apps/$app"
+mkdir -p "$dir"
+cp -f "$app_dir/umbrel-app.yml" "$app_dir/docker-compose.yml" "$dir/"
+if [ ! -f "$dir/.env" ]; then
+  sym="$(echo "${app#forge}" | tr '[:lower:]' '[:upper:]')"
+  {
+    echo "# $app app environment"
+    sed -n "s/.*\${\(${sym}_[A-Z0-9_]*\):-\([^}]*\)}.*/\1=\2/p" "$app_dir/docker-compose.yml"
+  } > "$dir/.env.new" && mv -f "$dir/.env.new" "$dir/.env"
+fi
 exit 0
