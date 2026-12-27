@@ -16,7 +16,6 @@ services:
       DEVICE_DOMAIN_NAME: forgenx.local
       JWT_SECRET: ${JWT_SECRET}
       MANAGER_IP: ${HOST_IP}
-      PROXY_AUTH_ADD: 'false'
       UMBREL_AUTH_SECRET: ${APP_PASSWORD}
     networks:
       - umbrel_main_network
