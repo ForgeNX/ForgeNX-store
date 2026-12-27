@@ -2,5 +2,5 @@ ForgeNX signed release v1
 key: 19fb30aec9ab8cee
 app: forgefb
 docker-compose.yml: sha256:55669b460ac6fda1f45d9c8c7fd420f618cb27f7d5a94964077d86d0b1bed80a
-umbrel-app.yml: sha256:27200475decea95673ee64fad7b4f1c6d533c02324e511a03d8f19df94370164
-signature: vLu2BQeRDH+0TlfEFCIAueSdyQq/bKljHs+lbCzTCX0cJ58HND9uKzrbUdsj9+Esu2/+O9kldKd56Jkpe/X9Bw==
+umbrel-app.yml: sha256:7d73740c6a0ef26bb24d617ecd5a39b10ab5eb017bc04719ae51d1d1c6a70228
+signature: 2E3o+AVzRnGMap/CN3LHD+dlVqahUUAHwfF1q6Dy35aU9xaM3e+BdkwfbRLJFMJYIB+Xh3YS4FQBM2dn4NjUDA==
