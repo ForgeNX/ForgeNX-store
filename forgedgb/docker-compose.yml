@@ -35,7 +35,7 @@ services:
       - ${APP_DATA_DIR}/data:/data
       - /var/lib/forgenx/shared/forgenx/coins:/host-coins
   ui:
-    image: ghcr.io/forgenx/forgedgb-ui:0.1.117@sha256:a3e4d41823cccd5bd94fbe188d142b738b595edf182db1c51c6ef05fa580b29e
+    image: ghcr.io/forgenx/forgedgb-ui:0.1.118@sha256:b849bf41771de4264b11f1444cd383398b2eb3333a16981f372df23b62cdaa73
     container_name: forgedgb-ui
     restart: unless-stopped
     volumes:
