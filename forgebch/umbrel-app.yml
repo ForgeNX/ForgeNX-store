@@ -46,6 +46,9 @@ description: >-
     - Stratum V1: 3334 (via ForgeNX Engine)
     - Stratum V2: 4334 (via ForgeNX Engine)
 
+  On Umbrel OS: it runs beside Umbrel's Bitcoin Node (its peer port is
+  8351, not Bitcoin's 8333).
+
 developer: ForgeNX
 website: https://www.forgenx.io
 repo: https://www.forgenx.io

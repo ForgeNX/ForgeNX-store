@@ -44,6 +44,10 @@ description: >-
     - ZMQ: 28334 (internal)
     - Stratum V1: 3335 (via ForgeNX Engine)
     - Stratum V2: 4335 (via ForgeNX Engine)
+
+  On Umbrel OS: peer port 8335 is also the one Umbrel's Bitcoin Cash Node
+  app uses, so the two can't run together (only one app can have a port).
+
 developer: ForgeNX
 website: https://www.forgenx.io
 repo: https://www.forgenx.io

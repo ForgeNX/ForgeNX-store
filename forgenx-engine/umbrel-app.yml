@@ -61,6 +61,11 @@ description: >-
   blocks carry none). You can add a donation of your own in each coin app.
   Solo mining is luck: nothing promises a block.
 
+  Ports it opens: Stratum V1 3333-3342, Stratum V2 4333-4342, the Nexus
+  Mesh 3350 and 4350 (SV2), and its API on 8080. On Umbrel OS it can't run
+  beside another mining pool app that opens any of those (only one app can
+  have a port).
+
 
   Built using GoStratumEngine, developed by MMFP Solutions LLC:
   https://get.gostratumengine.io/
