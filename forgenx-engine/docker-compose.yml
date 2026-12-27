@@ -89,6 +89,10 @@ services:
 
     environment:
       - APP_DATA_DIR=${APP_DATA_DIR}
+      # This machine's address on the home network: the mesh address shown for
+      # miners and the network the miner scan starts on. ForgeNX gives every
+      # app HOST_IP; on Umbrel OS the Engine's exports.sh finds it.
+      - HOST_IP=${HOST_IP}
       - MESH_ENABLED=true
       - MESH_PORT=3350
 
