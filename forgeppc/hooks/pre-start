@@ -27,7 +27,7 @@ if [ ! -f "$dir/.env" ]; then
   {
     echo "# $app app environment"
     sed -n "s/.*\${\(${sym}_[A-Z0-9_]*\):-\([^}]*\)}.*/\1=\2/p" "$app_dir/docker-compose.yml"
-  } > "$dir/.env.new" && mv -f "$dir/.env.new" "$dir/.env"
+  } > "$dir/.env.new.$$" && mv -f "$dir/.env.new.$$" "$dir/.env"
 fi
 
 # The Engine's key (Umbrel OS; ForgeNX makes its own): the Engine refuses API
@@ -40,11 +40,11 @@ forgenx_engine_key() { # <the Engine's data folder>
   keys="$1/engine-api"
   mkdir -p "$keys" && chmod 700 "$keys"
   if [ ! -s "$keys/key" ]; then
-    (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$keys/key.new.$$" && mv -n "$keys/key.new.$$" "$keys/key")
+    (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$keys/key.new.$$" && mv -n "$keys/key.new.$$" "$keys/key" 2>/dev/null)
     rm -f "$keys/key.new.$$"
   fi
   chmod 600 "$keys/key"
-  (umask 077; printf 'proxy_set_header X-ForgeNX-Engine-Key "%s";\n' "$(tr -cd '0-9a-f' < "$keys/key")" > "$keys/engine-key.conf.new" && mv -f "$keys/engine-key.conf.new" "$keys/engine-key.conf")
+  (umask 077; printf 'proxy_set_header X-ForgeNX-Engine-Key "%s";\n' "$(tr -cd '0-9a-f' < "$keys/key")" > "$keys/engine-key.conf.new.$$" && mv -f "$keys/engine-key.conf.new.$$" "$keys/engine-key.conf")
 }
 forgenx_engine_key "$engine/data"
 # Linked here only if it isn't there at all (or links elsewhere): a plain
@@ -55,4 +55,33 @@ if [ -L /var/lib/forgenx/engine-api ] || [ ! -e /var/lib/forgenx/engine-api ]; t
     ln -sfn "$engine/data/engine-api" /var/lib/forgenx/engine-api
   fi
 fi
+
+# The coin configs folder, /var/lib/forgenx/shared/forgenx/coins: each coin's
+# pool settings and its SV2 keys (and the SV2 Mesh's), which the Engine and
+# every coin node mount. Umbrel OS loses /var/lib at an OS update, and new SV2
+# keys would mean re-entering the authority key in every SV2 miner, so it's
+# kept in the Engine's data folder, linked as above. The Engine and the coin
+# nodes all use it, so a plain folder (from before) is only swapped for the
+# link once none of them is running (a reboot); until then a copy of it is
+# kept there at every start. One hook at a time does this.
+forgenx_coins() { # <the Engine's data folder>
+  kept="$1/forgenx-coins"
+  live=/var/lib/forgenx/shared/forgenx/coins
+  mkdir -p "$kept" "$(dirname "$live")"
+  exec 9>/var/lib/forgenx/.coins.lock
+  flock -w 60 9 || return 0
+  if [ -L "$live" ]; then
+    [ "$(readlink "$live")" = "$kept" ] || ln -sfnT "$kept" "$live"
+  elif [ ! -e "$live" ]; then
+    ln -sT "$kept" "$live" 2>/dev/null || true
+  else
+    cp -a "$live/." "$kept/" 2>/dev/null || true
+    if ! docker ps -q | xargs -r docker inspect --format '{{range .Mounts}}{{println .Source}}{{end}}' 2>/dev/null | grep -qxF "$live"; then
+      mv "$live" "$live.old.$$" && ln -sT "$kept" "$live" && rm -rf "$live.old.$$"
+    fi
+  fi
+  flock -u 9
+  exec 9>&-
+}
+forgenx_coins "$engine/data"
 exit 0
