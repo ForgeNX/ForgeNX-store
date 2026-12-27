@@ -47,7 +47,7 @@ services:
       - umbrel_main_network
       - forgenx_network
   node:
-    image: ghcr.io/forgenx/forgedgb:0.1.41@sha256:56c64a8c143fce30983761efd4a94fed4498e1d86efa22a7a5b1e5263aaaa312
+    image: ghcr.io/forgenx/forgedgb:0.1.42@sha256:697b4fae6bc471d411f1183207d5b0eb70b0f381e5893f0e10d7776a6b0d5529
     container_name: forgedgb-node
     stop_grace_period: 15m30s
     restart: unless-stopped
