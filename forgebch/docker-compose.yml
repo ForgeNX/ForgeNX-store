@@ -53,7 +53,7 @@ services:
       - forgenx_network
 
   node:
-    image: ghcr.io/forgenx/forgebch:1.0.39@sha256:64ab84e2a11210a91a7448aaa587ee6206a545f45324062e5d4b9d88ac026f01
+    image: ghcr.io/forgenx/forgebch:1.0.40@sha256:b653467154fe5685192f3f6bf147ab6f3470d16a1dc836b6a9a59e41bc2819f8
     container_name: forgebch-node
     stop_grace_period: 5m
     restart: unless-stopped
