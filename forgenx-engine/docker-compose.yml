@@ -44,7 +44,7 @@ services:
     restart: "no"
 
   engine:
-    image: ghcr.io/forgenx/forgenx-engine:1.0.604@sha256:45d7f5c1e7a2249e135662200b883b8a48be802e67be8f6690a1b6044942e6e2
+    image: ghcr.io/forgenx/forgenx-engine:1.0.605@sha256:c446f11f16ef8293b56ba9994eec38f9e1b382d5f11ef294751e705c301e23b9
     restart: unless-stopped
 
     depends_on:
