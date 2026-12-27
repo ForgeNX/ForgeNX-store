@@ -53,7 +53,7 @@ services:
       - forgenx_network
 
   node:
-    image: ghcr.io/forgenx/forgefb:0.1.11@sha256:facd2290a9c927443d382191d60495213e5e365258c04471750623decf147c28
+    image: ghcr.io/forgenx/forgefb:0.1.12@sha256:feaef58fb4e8a7f9d688848e468c1a35be8127c1ce3a7fdbc6a3e972bece749b
     container_name: forgefb-node
     stop_grace_period: 15m30s
     restart: unless-stopped
