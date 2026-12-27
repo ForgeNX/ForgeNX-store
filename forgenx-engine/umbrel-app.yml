@@ -77,20 +77,20 @@ support: https://www.forgenx.io
 dependencies: []
 port: 8080
 
-icon: icon.png
+icon: https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/icon.png
 gallery:
-  - gallery/1.jpg
-  - gallery/2.jpg
-  - gallery/3.jpg
-  - gallery/4.jpg
-  - gallery/5.jpg
-  - gallery/6.jpg
-  - gallery/7.jpg
-  - gallery/8.jpg
-  - gallery/9.jpg
-  - gallery/10.jpg
-  - gallery/11.jpg
-  - gallery/12.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/1.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/2.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/3.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/4.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/5.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/6.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/7.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/8.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/9.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/10.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/11.jpg
+  - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenx-engine/gallery/12.jpg
 
 path: ""
 defaultUsername: ""
