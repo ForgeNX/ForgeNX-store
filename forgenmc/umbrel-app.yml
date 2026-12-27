@@ -42,7 +42,7 @@ repo: https://www.forgenx.io
 support: https://www.forgenx.io
 dependencies:
   - forgenx-engine
-port: 80
+port: 7084
 icon: https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenmc/icon.png
 gallery:
   - https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgenmc/gallery/1.jpg
