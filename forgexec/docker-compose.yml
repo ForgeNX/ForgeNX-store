@@ -40,7 +40,7 @@ services:
       - /var/lib/forgenx/shared/forgenx/coins:/host-coins
 
   ui:
-    image: ghcr.io/forgenx/forgexec-ui:0.1.20@sha256:c2aef1cf76db14e3e41f9d0b1394d7c4f331d16737e52778e0224ae30591203d
+    image: ghcr.io/forgenx/forgexec-ui:0.1.21@sha256:d8d8ac24d36929ea3229b4cc8f5a309804c65894e1cfa4059d5daecfd087b437
     container_name: forgexec-ui
     restart: unless-stopped
     volumes:
