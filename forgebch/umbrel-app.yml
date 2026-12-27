@@ -40,7 +40,7 @@ description: >-
     - ForgeNX Engine (Stratum pool) — https://www.forgenx.io
 
   Ports:
-    - P2P: 8333
+    - P2P: 8351 (forward it on your router for incoming peers)
     - RPC: 9002 (internal)
     - ZMQ: 28333 (internal)
     - Stratum V1: 3334 (via ForgeNX Engine)
