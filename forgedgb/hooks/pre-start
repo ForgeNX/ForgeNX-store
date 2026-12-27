@@ -29,4 +29,30 @@ if [ ! -f "$dir/.env" ]; then
     sed -n "s/.*\${\(${sym}_[A-Z0-9_]*\):-\([^}]*\)}.*/\1=\2/p" "$app_dir/docker-compose.yml"
   } > "$dir/.env.new" && mv -f "$dir/.env.new" "$dir/.env"
 fi
+
+# The Engine's key (Umbrel OS; ForgeNX makes its own): the Engine refuses API
+# calls without it, so nothing else on the network can use its API. Kept in
+# the Engine's data folder (Umbrel keeps it through an OS update), with the
+# nginx header line the pages that pass calls on to the Engine include. The
+# Engine sees the folder at /var/lib/forgenx/engine-api, linked to it. The
+# first of the Engine and its apps to start makes it.
+forgenx_engine_key() { # <the Engine's data folder>
+  keys="$1/engine-api"
+  mkdir -p "$keys" && chmod 700 "$keys"
+  if [ ! -s "$keys/key" ]; then
+    (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$keys/key.new.$$" && mv -n "$keys/key.new.$$" "$keys/key")
+    rm -f "$keys/key.new.$$"
+  fi
+  chmod 600 "$keys/key"
+  (umask 077; printf 'proxy_set_header X-ForgeNX-Engine-Key "%s";\n' "$(tr -cd '0-9a-f' < "$keys/key")" > "$keys/engine-key.conf.new" && mv -f "$keys/engine-key.conf.new" "$keys/engine-key.conf")
+}
+forgenx_engine_key "$engine/data"
+# Linked here only if it isn't there at all (or links elsewhere): a plain
+# folder is the Engine's to move across, when it isn't running.
+if [ -L /var/lib/forgenx/engine-api ] || [ ! -e /var/lib/forgenx/engine-api ]; then
+  if [ "$(readlink /var/lib/forgenx/engine-api 2>/dev/null)" != "$engine/data/engine-api" ]; then
+    mkdir -p /var/lib/forgenx
+    ln -sfn "$engine/data/engine-api" /var/lib/forgenx/engine-api
+  fi
+fi
 exit 0

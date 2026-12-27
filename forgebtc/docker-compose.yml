@@ -43,6 +43,11 @@ services:
     image: ghcr.io/forgenx/forgebtc-ui:0.1.20@sha256:67250bef3b728614f5877e24b89c1f4127e335754603ba67c9cfc8e43f814d89
     container_name: forgebtc-ui
     restart: unless-stopped
+    volumes:
+      # The Engine's key folder: on Umbrel OS this page's nginx sends the key
+      # with the API calls it passes on (its Umbrel hook writes the header
+      # line). ForgeNX's own proxy sends the key there instead.
+      - /var/lib/forgenx/engine-api:/run/forgenx-engine-api:ro
     networks:
       - umbrel_main_network
       - forgenx_network

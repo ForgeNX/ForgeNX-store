@@ -43,6 +43,11 @@ services:
     image: ghcr.io/forgenx/forgebch-ui:1.0.210@sha256:e61fd24519372f67c9ed4e62f47771f29a6c1199ba69e33554aeb314eac74674
     container_name: forgebch-ui
     restart: unless-stopped
+    volumes:
+      # The Engine's key folder: on Umbrel OS this page's nginx sends the key
+      # with the API calls it passes on (its Umbrel hook writes the header
+      # line). ForgeNX's own proxy sends the key there instead.
+      - /var/lib/forgenx/engine-api:/run/forgenx-engine-api:ro
     networks:
       - umbrel_main_network
       - forgenx_network

@@ -15,7 +15,8 @@ docker network inspect forgenx_network >/dev/null 2>&1 || docker network create 
 # folder: kept through updates and reboots, and in Umbrel's backups. Anything
 # already in a plain /opt/forgenx/apps is moved across first. (The Engine isn't
 # running while this runs.) Each coin app's own hook makes its folder there.
-apps="$(cd "$(dirname "$0")/.." && pwd)/data/forgenx-apps"
+data="$(cd "$(dirname "$0")/.." && pwd)/data"
+apps="$data/forgenx-apps"
 mkdir -p "$apps"
 if [ -d /opt/forgenx/apps ] && [ ! -L /opt/forgenx/apps ]; then
   cp -an /opt/forgenx/apps/. "$apps/" 2>/dev/null || true
@@ -24,5 +25,33 @@ fi
 if [ "$(readlink /opt/forgenx/apps 2>/dev/null)" != "$apps" ]; then
   mkdir -p /opt/forgenx
   ln -sfn "$apps" /opt/forgenx/apps
+fi
+
+# The Engine's key (Umbrel OS; ForgeNX makes its own): the Engine refuses API
+# calls without it, so nothing else on the network can use its API. Kept in
+# the Engine's data folder (Umbrel keeps it through an OS update), with the
+# nginx header line the pages that pass calls on to the Engine include. The
+# Engine sees the folder at /var/lib/forgenx/engine-api, linked to it. The
+# first of the Engine and its apps to start makes it.
+forgenx_engine_key() { # <the Engine's data folder>
+  keys="$1/engine-api"
+  mkdir -p "$keys" && chmod 700 "$keys"
+  if [ ! -s "$keys/key" ]; then
+    (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$keys/key.new.$$" && mv -n "$keys/key.new.$$" "$keys/key")
+    rm -f "$keys/key.new.$$"
+  fi
+  chmod 600 "$keys/key"
+  (umask 077; printf 'proxy_set_header X-ForgeNX-Engine-Key "%s";\n' "$(tr -cd '0-9a-f' < "$keys/key")" > "$keys/engine-key.conf.new" && mv -f "$keys/engine-key.conf.new" "$keys/engine-key.conf")
+}
+forgenx_engine_key "$data"
+# /var/lib/forgenx/engine-api: linked as /opt/forgenx/apps is above (the
+# Engine, its web container and the coin pages mount it).
+if [ -d /var/lib/forgenx/engine-api ] && [ ! -L /var/lib/forgenx/engine-api ]; then
+  cp -an /var/lib/forgenx/engine-api/. "$data/engine-api/" 2>/dev/null || true
+  rm -rf /var/lib/forgenx/engine-api
+fi
+if [ "$(readlink /var/lib/forgenx/engine-api 2>/dev/null)" != "$data/engine-api" ]; then
+  mkdir -p /var/lib/forgenx
+  ln -sfn "$data/engine-api" /var/lib/forgenx/engine-api
 fi
 exit 0
