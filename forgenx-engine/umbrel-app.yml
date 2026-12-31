@@ -2,8 +2,8 @@ manifestVersion: 1
 id: forgenx-engine
 category: bitcoin
 name: ForgeNX Engine
-version: "1.0.614"
-releaseDate: "2026-12-28"
+version: "1.0.615"
+releaseDate: "2026-12-31"
 tagline: Your solo pools, miners and Nexus Mesh in one place
 
 description: >-
