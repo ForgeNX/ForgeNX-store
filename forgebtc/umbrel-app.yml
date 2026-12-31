@@ -2,14 +2,14 @@ manifestVersion: 1
 id: forgebtc
 category: bitcoin
 name: ForgeBTC
-version: "0.1.36"
+version: "0.1.37"
 tagline: Bitcoin full node + solo mining pool
 description: >-
-  ForgeBTC runs a Bitcoin Core node (v32.1) and connects it to the
+  ForgeBTC runs a Bitcoin Core node (v32.2) and connects it to the
   ForgeNX Engine as a solo mining pool.
 
   Features:
-    - Bitcoin Core v32.1 node with automatic sync
+    - Bitcoin Core v32.2 node with automatic sync
     - Connects automatically to ForgeNX Engine via Stratum V1 & V2
     - Real-time node stats in the ForgeNX dashboard
     - Pruned by default (keeps the newest ~10 GB of blocks)
@@ -35,7 +35,7 @@ description: >-
     - ForgeNX Engine must be installed and running before installing ForgeBTC
 
   Components:
-    - Bitcoin Core v32.1 — https://bitcoincore.org
+    - Bitcoin Core v32.2 — https://bitcoincore.org
     - ForgeNX Engine (Stratum pool) — https://www.forgenx.io
 
   Ports:
@@ -67,5 +67,5 @@ defaultUsername: ""
 defaultPassword: ""
 submitter: ForgeNX
 node_symbol: BTC
-releaseDate: "2026-12-28"
+releaseDate: "2027-01-01"
 disk_gb: 25  # about how much disk it needs (pruned node: the newest ~10 GB of blocks plus the chainstate, about 11 GB); ForgeNX checks for it before installing
