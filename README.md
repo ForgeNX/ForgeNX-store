@@ -29,12 +29,13 @@ New to ForgeNX? It's an operating system for solo mining on your own hardware. S
 | <img src="forgexec/icon.png" width="40"> | **ForgeXEC** | eCash full node + solo mining pool | Bitcoin ABC | PC, Pi |
 | <img src="forgedgb/icon.png" width="40"> | **ForgeDGB** | DigiByte full node + solo mining pool | DigiByte Core | PC, Pi |
 | <img src="forgefb/icon.png" width="40"> | **ForgeFB** | Fractal Bitcoin full node + solo mining pool; can be merge-mined | Fractal Bitcoin node | PC |
+| <img src="forgebsv/icon.png" width="40"> | **ForgeBSV** | Bitcoin SV pruned node + solo mining pool | SV Node | PC |
 | <img src="forgebc2/icon.png" width="40"> | **ForgeBC2** | Bitcoin II full node + solo mining pool | BitcoinII Core | PC |
 | <img src="forgebch2/icon.png" width="40"> | **ForgeBCH2** | Bitcoin Cash II full node + solo mining pool | Bitcoin Cash II Core | PC, Pi |
 | <img src="forgeppc/icon.png" width="40"> | **ForgePPC** | Peercoin full node + solo mining pool | Peercoin Core | PC, Pi |
 | <img src="forgenmc/icon.png" width="40"> | **ForgeNMC** | Namecoin full node, merge-mined through the Engine | Namecoin Core | PC, Pi |
 
-"Pi" means a Raspberry Pi 4 or 5 running ForgeNX (beta). ForgeFB and ForgeBC2 aren't on the Pi yet, because their nodes aren't published for ARM; ForgeNX tells you so if you try.
+"Pi" means a Raspberry Pi 4 or 5 running ForgeNX (beta). ForgeFB, ForgeBC2 and ForgeBSV aren't on the Pi yet, because their nodes aren't published for ARM; ForgeNX tells you so if you try.
 
 ## How to use them
 

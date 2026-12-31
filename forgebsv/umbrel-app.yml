@@ -1,0 +1,66 @@
+manifestVersion: 1
+id: forgebsv
+category: bitcoin
+name: ForgeBSV
+version: "0.1.0"
+tagline: Bitcoin SV pruned node + solo mining pool
+description: >-
+  ForgeBSV runs a Bitcoin SV node (SV Node v1.2.3), pruned, and connects it
+  to the ForgeNX Engine as a solo mining pool.
+
+  Features:
+    - SV Node v1.2.3 with automatic sync, pruned (keeps the newest ~10 GB
+      of blocks)
+    - Connects automatically to ForgeNX Engine via Stratum V1 & V2
+    - Stratum V2 with standard and extended channels (Noise Protocol, ChaCha20-Poly1305 encryption)
+    - Mines from SV Node's mining candidates, so Bitcoin SV's large blocks
+      never pass through the Engine
+    - Real-time node stats in the ForgeNX dashboard
+    - New-block notices (ZMQ) for the pool engine
+    - Adjustable difficulty presets (Home, Small Farm, Large Farm)
+
+  Miner connection (via ForgeNX Engine):
+    - Stratum V1 URL: stratum+tcp://<your-server-ip>:3339
+    - Stratum V2 URL: stratum+tcp://<your-server-ip>:4339
+    - Username: your BSV payout address (or address.workername)
+    - Password: anything
+    - Stratum V2: add the authority public key from the Overview tab to your miner's pool settings
+
+  Notes:
+    - A 1% development fee from each block found goes to ForgeNX. You can
+      add a donation of your own to any address in the app's Settings
+    - Use a pay-to-key address: legacy (1...) or CashAddr (bitcoincash:q...),
+      the same address in two forms. Script addresses (3... or
+      bitcoincash:p...) can't be used: Bitcoin SV can't spend coins sent to them
+    - The first sync downloads the whole Bitcoin SV chain once (several
+      terabytes, pruned as it goes) and takes days; a fast connection and an
+      SSD are strongly recommended
+    - 64-bit PCs only: SV Node isn't published for ARM (Raspberry Pi)
+    - ForgeNX Engine must be installed and running before installing ForgeBSV
+
+  Components:
+    - SV Node v1.2.3 — https://github.com/bitcoin-sv/bitcoin-sv
+    - ForgeNX Engine (Stratum pool) — https://www.forgenx.io
+
+  Ports:
+    - P2P: 8343 (forward it on your router for incoming peers)
+    - RPC: 9007 (internal)
+    - ZMQ: 28338 (internal)
+    - Stratum V1: 3339 (via ForgeNX Engine)
+    - Stratum V2: 4339 (via ForgeNX Engine)
+developer: ForgeNX
+website: https://www.forgenx.io
+repo: https://www.forgenx.io
+support: https://www.forgenx.io
+dependencies:
+  - forgenx-engine
+port: 7091
+icon: https://raw.githubusercontent.com/ForgeNX/ForgeNX-store/main/forgebsv/icon.png
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: ForgeNX
+node_symbol: BSV
+disk_gb: 40  # about how much disk it needs (pruned node: the newest ~10 GB of blocks plus the chainstate); to be set from the node test
+releaseDate: "2026-12-31"
