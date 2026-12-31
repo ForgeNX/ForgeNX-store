@@ -2,7 +2,7 @@ manifestVersion: 1
 id: forgebsv
 category: bitcoin
 name: ForgeBSV
-version: "0.1.1"
+version: "0.1.2"
 tagline: Bitcoin SV pruned node + solo mining pool
 description: >-
   ForgeBSV runs a Bitcoin SV node (SV Node v1.2.3), pruned, and connects it
