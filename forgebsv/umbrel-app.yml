@@ -2,7 +2,7 @@ manifestVersion: 1
 id: forgebsv
 category: bitcoin
 name: ForgeBSV
-version: "0.1.0"
+version: "0.1.1"
 tagline: Bitcoin SV pruned node + solo mining pool
 description: >-
   ForgeBSV runs a Bitcoin SV node (SV Node v1.2.3), pruned, and connects it
@@ -63,4 +63,4 @@ defaultPassword: ""
 submitter: ForgeNX
 node_symbol: BSV
 disk_gb: 40  # about how much disk it needs (pruned node: the newest ~10 GB of blocks plus the chainstate); to be set from the node test
-releaseDate: "2026-12-31"
+releaseDate: "2027-01-01"

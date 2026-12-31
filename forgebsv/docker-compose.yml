@@ -40,7 +40,7 @@ services:
       - /var/lib/forgenx/shared/forgenx/coins:/host-coins
 
   ui:
-    image: ghcr.io/forgenx/forgebsv-ui:0.1.0
+    image: ghcr.io/forgenx/forgebsv-ui:0.1.0@sha256:7cb5639482105901df11a1fec0f47dc6e61bc3bbe7f35fc8f9944626ea4f49d5
     container_name: forgebsv-ui
     restart: unless-stopped
     volumes:
@@ -53,7 +53,7 @@ services:
       - forgenx_network
 
   node:
-    image: ghcr.io/forgenx/forgebsv:0.1.0
+    image: ghcr.io/forgenx/forgebsv:0.1.0@sha256:930fd19b0ea7803e4ebb63dcb3cf8ec8b05865502f401d571db09965651c7cb9
     container_name: forgebsv-node
     # SV Node can take a long time to close down (its cache and transaction
     # pool written out); stopped before that, it rebuilds for hours or days.
